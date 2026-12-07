@@ -21,6 +21,6 @@ class RemoveCommand extends CharsetCommand {
 
     @Override
     protected void updateChar(char c) {
-        matcher.removeChar(c);
+        super.getMatcher().removeChar(c);
     }
 }

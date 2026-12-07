@@ -16,14 +16,15 @@ abstract class CharsetCommand implements Command {
     private static final int TARGET_ARG_INDEX = 1;
 
     private final String errorMessage;
-    protected final SubImgCharMatcher matcher;
+    private final SubImgCharMatcher matcher;
+
 
     /**
      * Constructs a charset command with the error message thrown on invalid input.
      *
      * @param errorMessage the message included in {@link ShellCommandException}
      *                     when argument validation or parsing fails.
-     * @param matcher
+     * @param matcher the active SubImgCharMatcher.
      */
     protected CharsetCommand(String errorMessage, SubImgCharMatcher matcher) {
         this.errorMessage = errorMessage;
@@ -51,6 +52,15 @@ abstract class CharsetCommand implements Command {
         } catch (IllegalArgumentException e) {
             throw new ShellCommandException(errorMessage);
         }
+    }
+
+    /**
+     * Returns the character matcher used by this command.
+     *
+     * @return the active {@link SubImgCharMatcher}.
+     */
+    protected SubImgCharMatcher getMatcher() {
+        return matcher;
     }
 
     /**

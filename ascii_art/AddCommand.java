@@ -20,8 +20,13 @@ class AddCommand extends CharsetCommand {
         super(ERROR_MSG,matcher);
     }
 
+    /**
+     * Adds a single valid character to the active matcher.
+     *
+     * @param c the character to add.
+     */
     @Override
     protected void updateChar(char c) {
-        matcher.addChar(c);
+        super.getMatcher().addChar(c);
     }
 }
