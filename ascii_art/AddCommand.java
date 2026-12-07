@@ -11,16 +11,13 @@ import image_char_matching.SubImgCharMatcher;
 class AddCommand extends CharsetCommand {
     private static final String ERROR_MSG = "Did not add due to incorrect format.";
 
-    private final SubImgCharMatcher matcher;
-
     /**
      * Constructs an AddCommand bound to the given character matcher.
      *
      * @param matcher the active SubImgCharMatcher.
      */
     AddCommand(SubImgCharMatcher matcher) {
-        super(ERROR_MSG);
-        this.matcher = matcher;
+        super(ERROR_MSG,matcher);
     }
 
     @Override

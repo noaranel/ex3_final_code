@@ -1,5 +1,7 @@
 package ascii_art;
 
+import image_char_matching.SubImgCharMatcher;
+
 import java.util.List;
 
 /**
@@ -14,15 +16,18 @@ abstract class CharsetCommand implements Command {
     private static final int TARGET_ARG_INDEX = 1;
 
     private final String errorMessage;
+    protected final SubImgCharMatcher matcher;
 
     /**
      * Constructs a charset command with the error message thrown on invalid input.
      *
      * @param errorMessage the message included in {@link ShellCommandException}
      *                     when argument validation or parsing fails.
+     * @param matcher
      */
-    protected CharsetCommand(String errorMessage) {
+    protected CharsetCommand(String errorMessage, SubImgCharMatcher matcher) {
         this.errorMessage = errorMessage;
+        this.matcher = matcher;
     }
 
     /**

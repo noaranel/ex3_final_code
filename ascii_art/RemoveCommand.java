@@ -9,7 +9,6 @@ import image_char_matching.SubImgCharMatcher;
  */
 class RemoveCommand extends CharsetCommand {
     private static final String ERROR_MSG = "Did not remove due to incorrect format.";
-    private final SubImgCharMatcher matcher;
 
     /**
      * Constructs a RemoveCommand bound to the given character matcher.
@@ -17,8 +16,7 @@ class RemoveCommand extends CharsetCommand {
      * @param matcher the active SubImgCharMatcher.
      */
     RemoveCommand(SubImgCharMatcher matcher) {
-        super(ERROR_MSG);
-        this.matcher = matcher;
+        super(ERROR_MSG,matcher);
     }
 
     @Override
